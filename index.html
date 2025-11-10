@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>📚 Library Management System 📖</h1>
+                <p>Welcome to your digital library</p>
+            </div>
+            <div class="login-form">
+                <div class="form-group">
+                    <label>👤 User ID</label>
+                    <input type="text" id="userId" placeholder="Enter your ID">
+                </div>
+                <div class="form-group">
+                    <label>🔐 Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-librarian" onclick="loginAsLibrarian()">
+                        👨‍💼 Login as Librarian
+                    </button>
+                    <button class="btn btn-student" onclick="loginAsStudent()">
+                        🎓 Login as Student
+                    </button>
+                    <button class="btn btn-register" onclick="showRegisterModal()">
+                        📝 Register Student
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Librarian Dashboard -->
+    <div id="librarianPage" class="page">
+        <header class="dashboard-header">
+            <h1>👨‍💼 Librarian Dashboard</h1>
+            <button class="btn btn-logout" onclick="logout()">🚪 Logout</button>
+        </header>
+        <div class="dashboard-grid">
+            <div class="card" onclick="showAddBookModal()">
+                <div class="card-icon">📚</div>
+                <h3>Add Book</h3>
+                <p>Add new books to library</p>
+            </div>
+            <div class="card" onclick="showUpdateBookModal()">
+                <div class="card-icon">✏️</div>
+                <h3>Update Book</h3>
+                <p>Modify book details</p>
+            </div>
+            <div class="card" onclick="showDeleteBookModal()">
+                <div class="card-icon">🗑️</div>
+                <h3>Delete Book</h3>
+                <p>Remove books from library</p>
+            </div>
+            <div class="card" onclick="showSearchModal()">
+                <div class="card-icon">🔍</div>
+                <h3>Search Books</h3>
+                <p>Find books by title/author</p>
+            </div>
+            <div class="card" onclick="showIssueBookModal()">
+                <div class="card-icon">📤</div>
+                <h3>Issue Book</h3>
+                <p>Issue books to students</p>
+            </div>
+            <div class="card" onclick="showReturnBookModal()">
+                <div class="card-icon">📥</div>
+                <h3>Return Book</h3>
+                <p>Process book returns</p>
+            </div>
+            <div class="card" onclick="showAllBooks()">
+                <div class="card-icon">📖</div>
+                <h3>All Books</h3>
+                <p>View complete catalog</p>
+            </div>
+            <div class="card" onclick="showIssuedBooks()">
+                <div class="card-icon">📋</div>
+                <h3>Issued Books</h3>
+                <p>View borrowed books</p>
+            </div>
+            <div class="card" onclick="showOverdueBooks()">
+                <div class="card-icon">⚠️</div>
+                <h3>Overdue Books</h3>
+                <p>View late returns</p>
+            </div>
+            <div class="card" onclick="showUnpaidFines()">
+                <div class="card-icon">💰</div>
+                <h3>Unpaid Fines</h3>
+                <p>View outstanding fines</p>
+            </div>
+            <div class="card" onclick="createBackup()">
+                <div class="card-icon">💾</div>
+                <h3>Create Backup</h3>
+                <p>Backup library data</p>
+            </div>
+            <div class="card" onclick="showReports()">
+                <div class="card-icon">📊</div>
+                <h3>Reports</h3>
+                <p>View library statistics</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentPage" class="page">
+        <header class="dashboard-header student-header">
+            <h1>🎓 Student Dashboard</h1>
+            <div class="user-info">
+                <span id="studentName">Welcome Student!</span>
+                <button class="btn btn-logout" onclick="logout()">🚪 Logout</button>
+            </div>
+        </header>
+        <div class="dashboard-grid student-grid">
+            <div class="card" onclick="showSearchModal()">
+                <div class="card-icon">🔍</div>
+                <h3>Search Books</h3>
+                <p>Find available books</p>
+            </div>
+            <div class="card" onclick="showMyBooks()">
+                <div class="card-icon">📚</div>
+                <h3>My Books</h3>
+                <p>View issued books</p>
+            </div>
+            <div class="card" onclick="showMyHistory()">
+                <div class="card-icon">📋</div>
+                <h3>My History</h3>
+                <p>View transaction history</p>
+            </div>
+            <div class="card" onclick="showAvailableBooks()">
+                <div class="card-icon">📖</div>
+                <h3>Available Books</h3>
+                <p>Browse library catalog</p>
+            </div>
+            <div class="card" onclick="showStudentIssueModal()">
+                <div class="card-icon">📤</div>
+                <h3>Issue Book</h3>
+                <p>Request a book</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for forms -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Table Modal -->
+    <div id="tableModal" class="modal">
+        <div class="modal-content table-modal">
+            <span class="close" onclick="closeTableModal()">&times;</span>
+            <div id="tableModalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
